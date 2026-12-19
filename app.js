@@ -2,6 +2,8 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 
+const DEFAULT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSco3DGyDlJd5ugHF8ASy2HhWKRD-6HpfQMbn5yyxMs8v-MKYw/viewform?usp=pp_url&entry.2112385461=TITLE&entry.52644205=RT1&entry.1481115456=RT2&entry.309432672=DIFF&entry.2087486707=ACC&entry.1858454762=ORDER&entry.1561693764=PRE';
+
 /* ---------- 共通ユーティリティ ---------- */
 function parseWords(text) {
   const seen = new Set(), out = [];
@@ -60,6 +62,7 @@ if (param) initRunner(param); else initCreator();
 /* ================= A. 作成モード ================= */
 function initCreator() {
   $('creator').classList.remove('hidden');
+  $('f-g').value = DEFAULT_FORM;
   $('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const err = $('f-err'); err.textContent = '';
@@ -74,7 +77,7 @@ function initCreator() {
     if (q && qc.length < 2) { err.textContent = 'アンケートの選択肢は2つ以上入力してください（質問なしにするなら質問文を空欄に）。'; return; }
     const cfg = { v: 1, t: $('f-title').value.trim(), a, b, p: [p1, p2] };
     if (q) cfg.q = [q, qc];
-    if (g) cfg.g = g;
+    if (g && g !== DEFAULT_FORM) cfg.g = g; // 既定URLはURLに含めず短く保つ
     const url = location.origin + location.pathname + '?d=' + await encodeConfig(cfg);
     $('issued').classList.remove('hidden');
     $('o-url').value = url;
@@ -304,8 +307,16 @@ async function initRunner(param) {
     $('r-effect').textContent = 'IAT効果（組み合わせ2 − 組み合わせ1）：' + fmt(effect) + ' ms';
     $('r-order').textContent = '実施順序：' + orderLabel + ' ／ 正答率は初回回答の正誤、反応時間は正解を押すまでの時間。正の値は組み合わせ1の方が速いことを示します。';
 
-    const g = safeUrl(cfg.g);
-    if (g) { $('r-form').href = g; $('r-form').classList.remove('hidden'); }
+    // 事前入力リンク：プレースホルダーを結果で置換（含まない独自URLはそのまま）
+    const tmpl = safeUrl(cfg.g) || DEFAULT_FORM;
+    const allTest = stats((r) => r.test);
+    const vals = {
+      TITLE: cfg.t || '', RT1: fmt(s1.rt), RT2: fmt(s2.rt), DIFF: fmt(effect),
+      ACC: fmt(allTest.acc, 1), ORDER: order === 0 ? 'A先' : 'B先', PRE: survey || 'なし'
+    };
+    const link = tmpl.replace(/=(TITLE|RT1|RT2|DIFF|ACC|ORDER|PRE)(?=&|#|$)/g, (m, k) => '=' + encodeURIComponent(vals[k]));
+    $('r-form').href = link;
+    $('r-form').classList.remove('hidden');
     showScreen('s-result');
 
     const header = ['タイトル', '日時', '順序パターン', '事前アンケート',

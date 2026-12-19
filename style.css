@@ -64,3 +64,5 @@ textarea{resize:vertical}
   #btn-r{right:0;border-left:2px solid #d3d7df}
   .assign{flex-direction:column}
 }
+a.btn.primary{background:#2563eb;color:#fff;border-color:#2563eb;font-weight:600}
+a.btn.big{font-size:1.15rem;padding:.9em 1.6em}

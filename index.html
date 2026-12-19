@@ -55,7 +55,8 @@
     </fieldset>
 
     <label class="field">任意：結果回収用GoogleフォームのURL
-      <input id="f-g" type="url" placeholder="https://forms.gle/...">
+      <input id="f-g" type="url" placeholder="https://docs.google.com/forms/...">
+      <span class="note" style="font-weight:400">初期値は共通フォーム。独自フォームを使う場合のみ書き換えてください。</span>
     </label>
 
     <p id="f-err" class="err" role="alert"></p>
@@ -110,9 +111,11 @@
     <p id="r-order" class="note"></p>
     <label class="note"><input type="checkbox" id="r-header"> TSVに見出し行も含める</label>
     <div class="row">
-      <button id="r-copy" class="primary">集計用1行データをコピー</button>
+      <a id="r-form" class="btn primary big hidden" target="_blank" rel="noopener">結果をGoogleフォームで送信</a>
+    </div>
+    <div class="row">
+      <button id="r-copy">集計用1行データをコピー</button>
       <button id="r-csv">詳細CSVをダウンロード</button>
-      <a id="r-form" class="btn hidden" target="_blank" rel="noopener">Googleフォームを開く</a>
     </div>
     <p id="r-msg" class="note" role="status"></p>
   </section>
