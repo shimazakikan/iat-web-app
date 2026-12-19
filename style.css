@@ -42,7 +42,8 @@ textarea{resize:vertical}
 #s-trial{position:absolute;inset:0}
 #t-head{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:.8rem;color:#888}
 #t-stim{position:absolute;left:38%;right:38%;top:0;bottom:0;display:flex;align-items:center;justify-content:center;
-  font-size:clamp(2rem,9vw,4.5rem);font-weight:700;text-align:center;line-height:1.2;padding:4px;word-break:keep-all}
+  font-weight:700;text-align:center;line-height:1.2;padding:4px;overflow:hidden;white-space:nowrap}
+#t-stim.wrap{white-space:normal;overflow-wrap:anywhere}
 #t-stim.t{color:#e07b00}
 #t-stim.a{color:#1d6fd6}
 #t-x{position:absolute;left:38%;right:38%;bottom:12%;text-align:center;font-size:clamp(2.5rem,10vw,5rem);color:#d32f2f;font-weight:900;visibility:hidden}
@@ -56,7 +57,7 @@ textarea{resize:vertical}
 /* trial: portrait (一応操作可能) */
 @media (orientation:portrait){
   #t-head{top:34px}
-  #t-stim{left:0;right:0;top:12%;bottom:50%;font-size:clamp(2rem,12vw,4rem)}
+  #t-stim{left:0;right:0;top:12%;bottom:50%}
   #t-x{left:0;right:0;bottom:52%}
   .tap{top:auto;height:45%;width:50%;bottom:0}
   #btn-l{left:0;border-right:2px solid #d3d7df}

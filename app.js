@@ -228,9 +228,23 @@ async function initRunner(param) {
       const el = $('t-stim');
       el.textContent = cur.word;
       el.className = cur.kind;
+      fitText(el);
       firstRT = null; firstOK = true;
       requestAnimationFrame(() => { t0 = performance.now(); awaiting = true; });
     }, 300);
+  }
+  function fitText(el) {
+    // 枠に収まるまで文字を縮小。最小サイズでも横に収まらなければ折り返す
+    const max = Math.min(72, Math.max(32, window.innerHeight * 0.2)), min = 22;
+    const fits = () => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight;
+    el.classList.remove('wrap');
+    let size = max;
+    el.style.fontSize = size + 'px';
+    while (size > min && !fits()) { size -= 2; el.style.fontSize = size + 'px'; }
+    if (!fits()) {
+      el.classList.add('wrap');
+      while (size > 14 && !fits()) { size -= 2; el.style.fontSize = size + 'px'; }
+    }
   }
   function respond(side) {
     if (!awaiting) return;
