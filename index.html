@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>簡易IAT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== A. 実験作成モード ===== -->
+<main id="creator" class="page hidden">
+  <h1>簡易IAT 実験作成</h1>
+  <p class="note">入力内容はURLに埋め込まれます。サーバーには一切保存されません。</p>
+  <form id="form" autocomplete="off">
+    <label class="field">実験タイトル
+      <input id="f-title" type="text" placeholder="例：肉 vs 魚 IAT" required>
+    </label>
+
+    <div class="grid">
+      <fieldset>
+        <legend>対象A</legend>
+        <input id="f-an" type="text" placeholder="名前（例：肉）" required>
+        <textarea id="f-aw" rows="6" placeholder="単語（1行1語・スプレッドシートからコピペ可）" required></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>対象B</legend>
+        <input id="f-bn" type="text" placeholder="名前（例：魚）" required>
+        <textarea id="f-bw" rows="6" placeholder="単語（1行1語・スプレッドシートからコピペ可）" required></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>属性1</legend>
+        <input id="f-p1n" type="text" value="良い" required>
+        <textarea id="f-p1w" rows="6" required>最高
+楽しい
+素敵
+幸せ
+快適</textarea>
+      </fieldset>
+      <fieldset>
+        <legend>属性2</legend>
+        <input id="f-p2n" type="text" value="悪い" required>
+        <textarea id="f-p2w" rows="6" required>最悪
+悲しい
+嫌い
+苦痛
+不快</textarea>
+      </fieldset>
+    </div>
+
+    <fieldset>
+      <legend>任意：実験前の1問アンケート（空欄ならスキップ）</legend>
+      <input id="f-q" type="text" placeholder="質問文（例：普段、肉をどのくらい食べますか？）">
+      <textarea id="f-qc" rows="4" placeholder="選択肢（1行1つ）"></textarea>
+    </fieldset>
+
+    <label class="field">任意：結果回収用GoogleフォームのURL
+      <input id="f-g" type="url" placeholder="https://forms.gle/...">
+    </label>
+
+    <p id="f-err" class="err" role="alert"></p>
+    <button type="submit" class="primary">実験URL・QRコードを発行</button>
+  </form>
+
+  <section id="issued" class="hidden">
+    <h2>発行された実験URL</h2>
+    <textarea id="o-url" rows="4" readonly></textarea>
+    <div class="row">
+      <button type="button" id="o-copy">URLをコピー</button>
+      <a id="o-open" class="btn" target="_blank" rel="noopener">実験を開く（テスト）</a>
+    </div>
+    <p id="o-info" class="note"></p>
+    <div id="qr"></div>
+  </section>
+</main>
+
+<!-- ===== B. 実験実施モード ===== -->
+<div id="runner" class="hidden">
+  <div id="portrait-banner">📱 スマホを横向きにして実施してください</div>
+
+  <section id="s-survey" class="screen hidden">
+    <h2 id="sv-q"></h2>
+    <div id="sv-choices" class="choices"></div>
+  </section>
+
+  <section id="s-intro" class="screen hidden">
+    <h2 id="in-title"></h2>
+    <p id="in-desc"></p>
+    <div class="assign">
+      <div class="side"><span class="key">左（E / ←）</span><div id="in-left"></div></div>
+      <div class="side"><span class="key">右（I / →）</span><div id="in-right"></div></div>
+    </div>
+    <p class="note">間違えると赤い × が出ます。正しい方を押すと進みます。できるだけ速く正確に。</p>
+    <button id="in-start" class="primary">スタート</button>
+  </section>
+
+  <section id="s-trial" class="hidden">
+    <div id="t-head"></div>
+    <div id="t-stim"></div>
+    <div id="t-x">×</div>
+    <button id="btn-l" class="tap" type="button"></button>
+    <button id="btn-r" class="tap" type="button"></button>
+  </section>
+
+  <section id="s-result" class="screen hidden">
+    <h2>お疲れさまでした</h2>
+    <p id="r-title" class="note"></p>
+    <table id="r-table"></table>
+    <p id="r-effect"></p>
+    <p id="r-order" class="note"></p>
+    <label class="note"><input type="checkbox" id="r-header"> TSVに見出し行も含める</label>
+    <div class="row">
+      <button id="r-copy" class="primary">集計用1行データをコピー</button>
+      <button id="r-csv">詳細CSVをダウンロード</button>
+      <a id="r-form" class="btn hidden" target="_blank" rel="noopener">Googleフォームを開く</a>
+    </div>
+    <p id="r-msg" class="note" role="status"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
